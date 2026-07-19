@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - MyPA</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:    #1636A8;
+      --brand-dk: #0D1B5C;
+      --teal:     #12B5CC;
+      --text:     #1a1a2e;
+      --muted:    #5a5e7a;
+      --border:   #e2e6f0;
+      --bg:       #f7f9fd;
+      --card:     #ffffff;
+      --radius:   12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(140deg, var(--brand-dk) 0%, var(--brand) 60%, #0E4F8E 100%);
+      padding: 52px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.05);
+      top: -120px; right: -80px;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(18,181,204,.12);
+      bottom: -80px; left: -40px;
+    }
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      background: #fff;
+      margin-bottom: 16px;
+      position: relative; z-index: 1;
+    }
+    .logo-wrap svg { width: 38px; height: 38px; }
+    header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      position: relative; z-index: 1;
+    }
+    header p {
+      color: rgba(255,255,255,.65);
+      font-size: 14px;
+      margin-top: 6px;
+      position: relative; z-index: 1;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,.8);
+      position: relative; z-index: 1;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Intro card ── */
+    .intro-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 36px;
+      border-left: 4px solid var(--teal);
+    }
+    .intro-card p { color: var(--muted); font-size: 14px; }
+
+    /* ── Sections ── */
+    section { margin-bottom: 36px; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .section-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: #EEF1FD;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-dk);
+      letter-spacing: -0.3px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+
+    p + p { margin-top: 10px; }
+    p { color: #3a3d5c; }
+
+    /* ── Data table ── */
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table th {
+      background: #EEF1FD;
+      color: var(--brand-dk);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    .data-table th:first-child { border-radius: 8px 0 0 0; }
+    .data-table th:last-child  { border-radius: 0 8px 0 0; }
+    .data-table td {
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #3a3d5c;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: #f9fbff; }
+    .tag {
+      display: inline-block;
+      background: #EEF1FD;
+      color: var(--brand);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tag.green { background: #E4F5EC; color: #1A7A46; }
+    .tag.amber { background: #FEF3E2; color: #9A5F00; }
+
+    /* ── List ── */
+    ul.policy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    ul.policy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #3a3d5c;
+    }
+    ul.policy-list li::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ── Highlight box ── */
+    .highlight {
+      background: #EEF1FD;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--brand-dk);
+    }
+    .highlight strong { font-weight: 700; }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: linear-gradient(135deg, var(--brand-dk), var(--brand));
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      color: #fff;
+    }
+    .contact-card h2 { color: #fff; font-size: 20px; }
+    .contact-card p { color: rgba(255,255,255,.7); margin-top: 8px; font-size: 14px; }
+    .contact-card a {
+      display: inline-block;
+      margin-top: 16px;
+      background: #fff;
+      color: var(--brand);
+      border-radius: 10px;
+      padding: 10px 24px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 40px 16px 36px; }
+      .container { padding: 28px 16px 60px; }
+      .card { padding: 16px; }
+      .data-table th, .data-table td { padding: 8px 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="12" r="5" fill="#1636A8"/>
+      <path d="M10 28c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#1636A8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M22 8l4-3M26 12l3-1" stroke="#12B5CC" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h1>Privacy Policy</h1>
+  <p>MyPA - My Personal Assistant</p>
+  <div class="badge">Last updated: July 16, 2026</div>
+</header>
+
+<div class="container">
+
+  <div class="intro-card">
+    <p>
+      Your privacy matters to us. This policy explains what information MyPA collects, why we collect it, and how we protect it. We do not sell your personal data to anyone, ever.
+    </p>
+  </div>
+
+  <!-- 1. Who We Are -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon">&#127970;</div>
+      <h2>Who we are</h2>
+    </div>
+    <div class="card">
+      <p>MyPA ("we", "our", or "us") is a personal productivity and finance app developed by Vishnu C. The app is available on iOS and Android.</p>
+      <p>If you have any questions about this policy, you can contact us at <strong>vishnu13c.development@gmail.com</strong>.</p>
+    </div>
+  </section>
+
+  <!-- 2. Data We Collect -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon">&#128196;</div>
+      <h2>Information we collect</h2>
+    </div>
+    <div class="card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Source</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Name and email address</strong></td>
+            <td>Google or Apple Sign-In</td>
+            <td>Account identity and authentication</td>
+          </tr>
+          <tr>
+            <td><strong>Profile photo URL</strong></td>
+            <td>Google or Apple account</td>
+            <td>Displayed in the app as your avatar</td>
+          </tr>
+          <tr>
+            <td><strong>Notes content</strong></td>
+            <td>Created by you</td>
+            <td>Synced and stored in your account</td>
+          </tr>
+          <tr>
+            <td><strong>Expense records</strong></td>
+            <td>Created by you</td>
+            <td>Expense tracking and budget overview</td>
+          </tr>
+          <tr>
+            <td><strong>Split and friend data</strong></td>
+            <td>Created by you</td>
+            <td>Bill splitting between friends</td>
+          </tr>
+          <tr>
+            <td><strong>Investment data</strong></td>
+            <td>Created by you</td>
+            <td>Portfolio monitoring</td>
+          </tr>
+          <tr>
+            <td><strong>Device push token</strong></td>
+            <td>Your device (Firebase)</td>
+            <td>Sending you optional notifications</td>
+          </tr>
+          <tr>
+            <td><strong>App preferences</strong></td>
+            <td>Your settings</td>
+            <td>Saved securely on your device only</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="highlight">
+        <strong>Biometric data (Face ID / fingerprint)</strong> is processed entirely on your device by iOS or Android. MyPA never receives, stores, or transmits your biometric information.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. How We Use It -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon">&#9881;&#65039;</div>
+      <h2>How we use your information</h2>
+    </div>
+    <div class="card">
+      <ul class="policy-list">
+        <li>To create and maintain your account across devices</li>
+        <li>To sync your notes, expenses, splits, and investments securely to the cloud</li>
+        <li>To send push notifications you have opted into</li>
+        <li>To display feature flags and app updates via Firebase Remote Config</li>
+        <li>To provide biometric authentication as an optional security layer</li>
+        <li>To improve app stability and user experience</li>
+      </ul>
+      <div class="highlight">
+        We do <strong>not</strong> use your data for advertising, profiling, or any purpose beyond providing the MyPA service.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Data Storage -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon">&#9729;&#65039;</div>
+      <h2>Where your data is stored</h2>
+    </div>
+    <div class="card">
+      <p>Your account data (notes, expenses, splits, investments) is stored in <strong>Google Firebase Firestore</strong>, a cloud database operated by Google LLC. Firebase stores data in secure Google Cloud infrastructure.</p>
+      <p>App preferences and your biometric setting are stored locally on your device using encrypted secure storage and are never uploaded to our servers.</p>
+      <p>Push notification tokens are managed by <strong>Firebase Cloud Messaging (FCM)</strong> and are only used to deliver notifications to your device.</p>
+    </div>
+  </section>
+
+  <!-- 5. Third Parties -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon">&#128101;</div>
+      <h2>Third-party services</h2>
+    </div>
+    <div class="card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Provider</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Firebase Auth</strong></td>
+            <td>Google LLC</td>
+            <td>Authentication and account management</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud Firestore</strong></td>
+            <td>Google LLC</td>
+            <td>Cloud data storage and sync</td>
+          </tr>
+          <tr>
+            <td><strong>Firebase Messaging</strong></td>
+            <td>Google LLC</td>
+            <td>Push notifications</td>
+          </tr>
+          <tr>
+            <td><strong>Firebase Remote Config</strong></td>
+            <td>Google LLC</td>
+            <td>Feature flags and app configuration</td>
+          </tr>
+          <tr>
+            <td><strong>Google Sign-In</strong></td>
+            <td>Google LLC</td>
+            <td>Social login</td>
+          </tr>
+          <tr>
+            <td><strong>Sign in with Apple</strong></td>
+            <td>Apple Inc.</td>
+            <td>Social login (iOS)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px; font-size:14px; color:var(--muted);">
+        Each third-party service operates under its own privacy policy. We encourage you to review
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--brand);">Google's Privacy Policy</a> and
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener" style="color:var(--brand);">Apple's Privacy Policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. Data Retention -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon">&#128197;</div>
+      <h2>Data retention and deletion</h2>
+    </div>
+    <div class="card">
+      <p>We retain your data for as long as your account is active. If you delete your account or request deletion of your data, all your personal information and content (notes, expenses, splits) will be permanently removed from our servers within <strong>30 days</strong>.</p>
+      <p>To request account deletion, contact us at <strong>vishnu13c.development@gmail.com</strong> with the subject line "Delete my account".</p>
+    </div>
+  </section>
+
+  <!-- 7. Your Rights -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon">&#9878;&#65039;</div>
+      <h2>Your rights</h2>
+    </div>
+    <div class="card">
+      <ul class="policy-list">
+        <li><strong>Access:</strong> Request a copy of the personal data we hold about you</li>
+        <li><strong>Correction:</strong> Ask us to correct inaccurate information</li>
+        <li><strong>Deletion:</strong> Request permanent removal of your account and all associated data</li>
+        <li><strong>Portability:</strong> Request your data in a structured, machine-readable format</li>
+        <li><strong>Objection:</strong> Object to how we process your personal data</li>
+        <li><strong>Withdraw consent:</strong> Disable push notifications or biometric login at any time from Settings</li>
+      </ul>
+      <p style="margin-top:14px; font-size:14px; color:var(--muted);">To exercise any of these rights, email us at <strong>vishnu13c.development@gmail.com</strong>. We will respond within 30 days.</p>
+    </div>
+  </section>
+
+  <!-- 8. Children -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon">&#128100;</div>
+      <h2>Children's privacy</h2>
+    </div>
+    <div class="card">
+      <p>MyPA is not directed at children under 13 years of age. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided us with personal data, please contact us and we will delete it promptly.</p>
+    </div>
+  </section>
+
+  <!-- 9. Security -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon">&#128274;</div>
+      <h2>Security</h2>
+    </div>
+    <div class="card">
+      <ul class="policy-list">
+        <li>All data is transmitted over HTTPS (TLS encryption)</li>
+        <li>Firebase Firestore uses server-side security rules to ensure users can only access their own data</li>
+        <li>App preferences and settings are stored using encrypted secure storage on your device</li>
+        <li>Biometric authentication is handled entirely by your device's secure hardware (Face ID / Fingerprint sensor)</li>
+        <li>We do not store passwords - authentication is handled by Google or Apple</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10. Changes -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon">&#128260;</div>
+      <h2>Changes to this policy</h2>
+    </div>
+    <div class="card">
+      <p>We may update this Privacy Policy from time to time. When we make material changes, we will notify you through a notification in the app or by email. The "Last updated" date at the top of this page will always reflect the most recent version.</p>
+      <p>Continued use of MyPA after changes are posted constitutes your acceptance of the updated policy.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <div class="contact-card">
+    <h2>Questions or concerns?</h2>
+    <p>We are happy to help with any privacy-related questions. Reach out to us directly.</p>
+    <a href="mailto:vishnu13c.development@gmail.com">vishnu13c.development@gmail.com</a>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2026 MyPA - My Personal Assistant. All rights reserved.
+</footer>
+
+</body>
+</html>
