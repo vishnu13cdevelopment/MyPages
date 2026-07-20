@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyPA – Support</title>
+<style>
+  :root {
+    --accent: #4f46e5;
+    --bg: #ffffff;
+    --text: #1f2430;
+    --muted: #5b6270;
+    --border: #e6e8ec;
+    --surface: #f7f8fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    padding: 48px 24px 32px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  header .logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 22px;
+    margin: 0 auto 16px;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+  section {
+    margin-bottom: 40px;
+  }
+  h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+  }
+  p, li {
+    color: var(--text);
+    font-size: 15.5px;
+  }
+  ul {
+    padding-left: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .faq-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+  .faq-item h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+  .faq-item p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .contact-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PA</div>
+  <h1>MyPA Support</h1>
+  <p>Help and answers for the MyPA app</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>About MyPA</h2>
+    <p>
+      MyPA is your personal assistant app for managing tasks, reminders, notes, and your
+      daily schedule — all in one clean, simple place.
+    </p>
+  </section>
+
+  <section>
+    <h2>Contact Us</h2>
+    <div class="card">
+      <p>Have a question, found a bug, or want to request a feature? Reach out and we'll get back to you.</p>
+      <a class="contact-btn" href="mailto:vishnu13c.development@gmail.com">Email Support</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3>Is MyPA free to use?</h3>
+      <p>Yes, MyPA's core features are free to use.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Does MyPA work offline?</h3>
+      <p>Yes. Your tasks and notes are available even without an internet connection.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I set a reminder?</h3>
+      <p>Open a task, tap the reminder icon, and choose your preferred date and time.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is my data private?</h3>
+      <p>Yes. Your data belongs to you and is never shared without your consent.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I delete my account or data?</h3>
+      <p>Email us at the address above with your request and we'll process it promptly.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>I found a bug. How do I report it?</h3>
+      <p>Send us an email describing the issue, including your device model and app version, and we'll investigate.</p>
+    </div>
+
+  </section>
+
+  <section>
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li>Make sure you're running the latest version of MyPA from the store.</li>
+      <li>Try restarting the app or your device.</li>
+      <li>Check that MyPA has notification permissions enabled for reminders to work.</li>
+      <li>If the issue persists, contact support with details of the problem.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 MyPA. All rights reserved.
+</footer>
+
+</body>
+</html>
