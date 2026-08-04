@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vishnu Chelikkattil — Senior iOS &amp; Mobile Developer</title>
+<meta name="description" content="Portfolio of Vishnu Chelikkattil, Senior Mobile Application Developer (iOS/Swift/SwiftUI, expanding into Flutter) based in Doha, Qatar." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>" />
+<style>
+  :root{
+    --bg:#0b0d12;
+    --bg-alt:#11141b;
+    --surface:#161a23;
+    --surface-hover:#1c212c;
+    --border:#242a37;
+    --text:#e9ecf3;
+    --text-dim:#9aa3b5;
+    --text-faint:#666f83;
+    --accent:#5b8cff;
+    --accent-2:#7dd3c0;
+    --accent-grad:linear-gradient(135deg,#5b8cff 0%,#8b7bff 50%,#7dd3c0 100%);
+    --shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+    --radius:16px;
+  }
+  :root[data-theme="light"]{
+    --bg:#f6f7fb;
+    --bg-alt:#ffffff;
+    --surface:#ffffff;
+    --surface-hover:#f0f2f8;
+    --border:#e4e7ef;
+    --text:#171a21;
+    --text-dim:#565f74;
+    --text-faint:#8790a3;
+    --shadow:0 20px 60px -25px rgba(20,30,60,0.25);
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f6f7fb;
+      --bg-alt:#ffffff;
+      --surface:#ffffff;
+      --surface-hover:#f0f2f8;
+      --border:#e4e7ef;
+      --text:#171a21;
+      --text-dim:#565f74;
+      --text-faint:#8790a3;
+      --shadow:0 20px 60px -25px rgba(20,30,60,0.25);
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{overflow-x:hidden;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  img{max-width:100%;display:block;}
+
+  /* nav */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{font-weight:700;font-size:15px;letter-spacing:.2px;display:flex;align-items:center;gap:8px;}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-grad);}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--text-dim);}
+  .nav-links a:hover{color:var(--text);}
+  .theme-toggle{
+    border:1px solid var(--border);background:var(--surface);color:var(--text);
+    width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:15px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* hero */
+  .hero{padding:96px 0 72px;position:relative;}
+  .hero::before{
+    content:"";position:absolute;top:-120px;right:-160px;width:520px;height:520px;
+    background:radial-gradient(circle at center, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+    filter:blur(10px);pointer-events:none;z-index:-1;
+  }
+  .hero-inner{display:flex;gap:48px;align-items:center;flex-wrap:wrap;}
+  .hero-text{flex:1 1 420px;min-width:280px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;color:var(--accent-2);
+    background:color-mix(in srgb, var(--accent) 12%, transparent);
+    border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    padding:6px 12px;border-radius:999px;margin-bottom:20px;
+  }
+  h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 16px;letter-spacing:-0.02em;font-weight:800;}
+  h1 .grad{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero-sub{font-size:18px;color:var(--text-dim);max-width:520px;margin:0 0 28px;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--text-faint);margin-bottom:32px;}
+  .hero-meta span{display:flex;align-items:center;gap:6px;}
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .btn{
+    padding:12px 22px;border-radius:12px;font-size:14px;font-weight:600;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--accent-grad);color:#0b0d12;box-shadow:0 8px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);background:var(--surface);}
+  .btn-ghost:hover{background:var(--surface-hover);transform:translateY(-2px);}
+
+  .hero-photo{
+    flex:0 0 220px;width:220px;height:220px;border-radius:28px;overflow:hidden;
+    border:1px solid var(--border);box-shadow:var(--shadow);position:relative;
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;}
+
+  /* sections */
+  section{padding:64px 0;border-top:1px solid var(--border);}
+  .section-head{margin-bottom:40px;}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px;letter-spacing:-0.01em;}
+  .section-sub{color:var(--text-dim);font-size:15px;max-width:620px;}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;}
+  .stat b{display:block;font-size:26px;font-weight:800;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat span{font-size:12.5px;color:var(--text-faint);}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+  /* experience timeline */
+  .timeline{position:relative;padding-left:28px;}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--border),var(--border));}
+  .t-item{position:relative;padding-bottom:34px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";position:absolute;left:-28px;top:4px;width:14px;height:14px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--accent);
+  }
+  .t-item.current::before{background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);}
+  .t-role{font-weight:700;font-size:16.5px;}
+  .t-org{color:var(--accent-2);font-weight:600;font-size:14px;}
+  .t-time{color:var(--text-faint);font-size:13px;margin:2px 0 8px;}
+  .t-desc{color:var(--text-dim);font-size:14.5px;max-width:640px;}
+  .badge{display:inline-block;font-size:11px;font-weight:700;color:var(--accent);background:color-mix(in srgb, var(--accent) 14%, transparent);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:1px;}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+  .skill-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;}
+  .skill-card h3{margin:0 0 4px;font-size:15px;}
+  .skill-card p.hint{margin:0 0 14px;color:var(--text-faint);font-size:12.5px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:12.5px;padding:6px 11px;border-radius:8px;background:var(--bg-alt);
+    border:1px solid var(--border);color:var(--text-dim);font-weight:500;
+  }
+
+  /* responsibilities */
+  .resp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .resp-item{display:flex;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;}
+  .resp-num{flex:0 0 auto;font-weight:800;font-size:13px;color:var(--accent);background:color-mix(in srgb, var(--accent) 14%, transparent);width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+  .resp-item p{margin:0;font-size:13.5px;color:var(--text-dim);}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+  .proj-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .18s ease, border-color .18s ease;
+  }
+  .proj-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--accent) 40%, var(--border));}
+  .proj-icon{width:44px;height:44px;border-radius:12px;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:20px;}
+  .proj-card h3{margin:0;font-size:16.5px;}
+  .proj-card p{margin:0;color:var(--text-dim);font-size:13.5px;flex:1;}
+  .proj-link{font-size:13px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;}
+  .proj-link:hover{color:var(--accent-2);}
+  .proj-tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .proj-tag{font-size:10.5px;padding:3px 8px;border-radius:6px;background:var(--bg-alt);border:1px solid var(--border);color:var(--text-faint);}
+
+  /* claude skills */
+  .claude-banner{
+    background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), color-mix(in srgb, var(--accent-2) 8%, var(--surface)));
+    border:1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+    border-radius:20px;padding:32px;margin-bottom:28px;
+  }
+  .claude-banner h3{margin:0 0 8px;font-size:17px;}
+  .claude-banner p{margin:0;color:var(--text-dim);font-size:14px;max-width:680px;}
+  .cskill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .cskill-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
+  .cskill-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .cskill-icon{width:32px;height:32px;border-radius:9px;background:var(--bg-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .cskill-card h4{margin:0;font-size:14.5px;}
+  .cskill-card p{margin:0;font-size:13px;color:var(--text-dim);}
+
+  /* education / footer */
+  .edu-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .edu-card h3{margin:0 0 4px;font-size:16px;}
+  .edu-card p{margin:0;color:var(--text-dim);font-size:13.5px;}
+  .edu-time{color:var(--text-faint);font-size:13px;white-space:nowrap;}
+
+  footer{border-top:1px solid var(--border);padding:48px 0 40px;text-align:center;}
+  footer .brand{justify-content:center;margin-bottom:14px;}
+  footer .foot-links{display:flex;justify-content:center;gap:20px;font-size:13.5px;color:var(--text-dim);margin-bottom:18px;flex-wrap:wrap;}
+  footer .foot-links a:hover{color:var(--accent);}
+  footer .copyright{font-size:12.5px;color:var(--text-faint);}
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>Vishnu Chelikkattil</div>
+    <nav class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#claude">Claude Skills</a>
+      <a href="#education">Education</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <a class="btn btn-primary" href="mailto:vishnu13c@gmail.com" style="padding:9px 16px;">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow">✅ Available for iOS &amp; Flutter opportunities</div>
+      <h1>Senior <span class="grad">Mobile Application</span> Developer, iOS-first</h1>
+      <p class="hero-sub">8 years shipping native iOS apps for government and enterprise clients in Qatar — now extending that craft to Flutter for true cross-platform reach.</p>
+      <div class="hero-meta">
+        <span>📍 Doha, Qatar</span>
+        <span>✉️ vishnu13c@gmail.com</span>
+        <span>🗣️ English, Malayalam</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn btn-ghost" href="mailto:vishnu13c@gmail.com">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/profile.jpg" alt="Vishnu Chelikkattil" />
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>8+</b><span>Years Experience</span></div>
+      <div class="stat"><b>15+</b><span>Apps Shipped</span></div>
+      <div class="stat"><b>5</b><span>Companies / Roles</span></div>
+      <div class="stat"><b>2</b><span>Government Ministries Integrated</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Career</div>
+      <h2>Experience</h2>
+      <p class="section-sub">From intern to senior engineer leading architecture decisions on nationwide government-facing apps.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item current">
+        <div class="t-role">Software Engineer <span class="badge">Current</span></div>
+        <div class="t-org">Applab Software Trading — Doha, Qatar</div>
+        <div class="t-time">Jan 2026 — Present</div>
+        <p class="t-desc">Qatar-based mobile and web development company. Leading iOS architecture for government and enterprise clients, owning app scalability, performance, and code quality across the team.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-role">Software Engineer</div>
+        <div class="t-org">Appstation Pvt. Ltd. (Applab Qatar Corporate) — Kerala, India → Doha, Qatar</div>
+        <div class="t-time">Oct 2019 — Dec 2025 · relocated to Applab HQ, Qatar, April 2021</div>
+        <p class="t-desc">Qatar-based web and mobile development company. Led iOS architecture for government and enterprise clients, owning app scalability, performance, and code quality across the team.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-role">Software Engineer</div>
+        <div class="t-org">Weboffice Infotech — Trivandrum, Kerala, India</div>
+        <div class="t-time">Dec 2018 — Oct 2019</div>
+        <p class="t-desc">Web and mobile application development company.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-role">iOS Developer</div>
+        <div class="t-org">Code Green Technologies — Kerala, India</div>
+        <div class="t-time">Nov 2017 — Dec 2018</div>
+        <p class="t-desc">Web and mobile application development company.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-role">Intern</div>
+        <div class="t-org">iROID Technologies — Kerala, India</div>
+        <div class="t-time">Jun 2017 — Oct 2017</div>
+        <p class="t-desc">Web and mobile application development company.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Toolbox</div>
+      <h2>Skills &amp; Expertise</h2>
+      <p class="section-sub">Deep native iOS foundation, now paired with Flutter for cross-platform delivery.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>🍎 Native iOS</h3>
+        <p class="hint">Core expertise, 8 years</p>
+        <div class="chip-row">
+          <span class="chip">Swift</span><span class="chip">SwiftUI</span>
+          <span class="chip">Objective-C</span><span class="chip">UIKit</span><span class="chip">Xcode</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>🐦 Cross-Platform</h3>
+        <p class="hint">Actively expanding</p>
+        <div class="chip-row">
+          <span class="chip">Flutter</span><span class="chip">Dart</span>
+          <span class="chip">Riverpod 3</span><span class="chip">GoRouter</span>
+          <span class="chip">Dio / Chopper</span><span class="chip">json_serializable</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>🏗️ Architecture</h3>
+        <p class="hint">Design &amp; standards</p>
+        <div class="chip-row">
+          <span class="chip">Clean Architecture</span><span class="chip">MVVM</span>
+          <span class="chip">Code Review</span><span class="chip">API Integration</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>🎨 UI / UX</h3>
+        <p class="hint">Craft</p>
+        <div class="chip-row">
+          <span class="chip">Responsive UI</span><span class="chip">Animations</span>
+          <span class="chip">Design Systems</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Day to day</div>
+      <h2>Core Responsibilities</h2>
+    </div>
+    <div class="resp-grid">
+      <div class="resp-item"><div class="resp-num">1</div><p>High-level design &amp; architecture decisions for scalability, performance, and maintainability.</p></div>
+      <div class="resp-item"><div class="resp-num">2</div><p>Code reviews for quality, standards, and alignment with project goals.</p></div>
+      <div class="resp-item"><div class="resp-num">3</div><p>Collaborating with MOI, MOCI, Qatar Foundation, and other government entities on data &amp; API integration.</p></div>
+      <div class="resp-item"><div class="resp-num">4</div><p>Working closely with designers, product managers, and backend teams for smooth execution.</p></div>
+      <div class="resp-item"><div class="resp-num">5</div><p>Continuously evaluating and adopting new technologies to boost development efficiency.</p></div>
+      <div class="resp-item"><div class="resp-num">6</div><p>Ensuring app design and functionality align with real user needs.</p></div>
+      <div class="resp-item"><div class="resp-num">7</div><p>Identifying bottlenecks and fixing bugs across the app lifecycle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Shipped work</div>
+      <h2>Featured Projects</h2>
+      <p class="section-sub">A selection from 15+ apps shipped over 8 years — government and enterprise apps live on the App Store, used across Qatar.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-icon">🪪</div>
+        <h3>Qatar Digital Identity (QDI)</h3>
+        <p>National digital identity app enabling trusted electronic transactions, digital signing, and secure login to government portals and electronic gates.</p>
+        <div class="proj-tags"><span class="proj-tag">Government</span><span class="proj-tag">Identity</span><span class="proj-tag">Security</span></div>
+        <a class="proj-link" href="https://apps.apple.com/qa/app/qdi/id1525173700" target="_blank" rel="noopener">View on App Store →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon">🏛️</div>
+        <h3>MOCI Qatar</h3>
+        <p>Ministry of Commerce and Industry app giving citizens and residents easy mobile access to government services.</p>
+        <div class="proj-tags"><span class="proj-tag">Government</span><span class="proj-tag">Public Services</span></div>
+        <a class="proj-link" href="https://apps.apple.com/qa/app/mociqatar/id735953928" target="_blank" rel="noopener">View on App Store →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon">🎓</div>
+        <h3>Education City — Qatar</h3>
+        <p>Class registration, event ticketing, and facility booking for Education City's classes, retail, restaurants, and entertainment.</p>
+        <div class="proj-tags"><span class="proj-tag">Education</span><span class="proj-tag">Booking</span></div>
+        <a class="proj-link" href="https://apps.apple.com/qa/app/education-city/id1524197304" target="_blank" rel="noopener">View on App Store →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon">🏃</div>
+        <h3>QSFA — Qatar Sports For All</h3>
+        <p>Interactive guide to sports locations across Qatar, helping users find directions and stay active year-round.</p>
+        <div class="proj-tags"><span class="proj-tag">Sports</span><span class="proj-tag">Maps</span></div>
+        <a class="proj-link" href="https://apps.apple.com/qa/app/qsfa/id1316984329" target="_blank" rel="noopener">View on App Store →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="claude">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">AI-augmented workflow</div>
+      <h2>Claude Skills</h2>
+      <p class="section-sub">Part of the toolkit driving my iOS → Flutter transition: Claude Code configured with purpose-built skills to speed up cross-platform migration without cutting corners on architecture.</p>
+    </div>
+    <div class="claude-banner">
+      <h3>🤖 Claude Code as a development partner</h3>
+      <p>I pair Claude Code with a custom skill set to plan, scaffold, and review Flutter work the same way I'd expect from a senior iOS reviewer — enforcing Clean Architecture, consistent state management, and Swift-to-Dart translation accuracy on every migration.</p>
+    </div>
+    <div class="cskill-grid">
+      <div class="cskill-card">
+        <div class="cskill-top"><div class="cskill-icon">🧭</div><h4>Flutter Expert</h4></div>
+        <p>Custom skill for Flutter 3+ builds — custom UI, complex state, native platform integration, and performance tuning across iOS/Android/Web.</p>
+      </div>
+      <div class="cskill-card">
+        <div class="cskill-top"><div class="cskill-icon">🔄</div><h4>Swift → Dart Migration</h4></div>
+        <p>Structured translation of native iOS patterns into idiomatic Dart/Flutter, preserving behavior while adopting Riverpod 3 and Clean Architecture.</p>
+      </div>
+      <div class="cskill-card">
+        <div class="cskill-top"><div class="cskill-icon">🧱</div><h4>Clean Architecture Scaffolding</h4></div>
+        <p>Consistent layering across GoRouter navigation, Dio/Chopper networking, and json_serializable models for every new feature module.</p>
+      </div>
+      <div class="cskill-card">
+        <div class="cskill-top"><div class="cskill-icon">🔍</div><h4>Code Review</h4></div>
+        <p>Automated review passes for correctness, simplification, and consistency before code ships — the same bar I hold native iOS PRs to.</p>
+      </div>
+      <div class="cskill-card">
+        <div class="cskill-top"><div class="cskill-icon">📱</div><h4>Responsive UI &amp; Animation</h4></div>
+        <p>Guided implementation of adaptive layouts and motion design that match native iOS feel across screen sizes.</p>
+      </div>
+      <div class="cskill-card">
+        <div class="cskill-top"><div class="cskill-icon">⚙️</div><h4>Workflow Automation</h4></div>
+        <p>Scheduled and scripted checks (build validation, test runs) so the migration stays shippable at every step, not just at the end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Background</div>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-card">
+      <div>
+        <h3>Bachelor of Technology — Computer Science &amp; Engineering</h3>
+        <p>University of Calicut, Kerala, India</p>
+      </div>
+      <div class="edu-time">2013 — 2017</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Vishnu Chelikkattil</div>
+    <div class="foot-links">
+      <a href="mailto:vishnu13c@gmail.com">vishnu13c@gmail.com</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#claude">Claude Skills</a>
+    </div>
+    <div class="copyright">© <span id="year"></span> Vishnu Chelikkattil — Doha, Qatar</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const toggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const stored = localStorage.getItem('theme');
+  if (stored) { root.setAttribute('data-theme', stored); toggle.textContent = stored === 'dark' ? '☀️' : '🌙'; }
+  toggle.addEventListener('click', () => {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const current = root.getAttribute('data-theme') || (prefersDark ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+  });
+</script>
+
+</body>
+</html>
