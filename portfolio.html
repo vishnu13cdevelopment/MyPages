@@ -109,17 +109,32 @@
   .btn{
     padding:12px 22px;border-radius:12px;font-size:14px;font-weight:600;
     display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease, box-shadow .15s ease;
+    border:none;background:none;font-family:inherit;cursor:pointer;
   }
   .btn-primary{background:var(--accent-grad);color:#0b0d12;box-shadow:0 8px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent);}
   .btn-primary:hover{transform:translateY(-2px);}
   .btn-ghost{border:1px solid var(--border);color:var(--text);background:var(--surface);}
   .btn-ghost:hover{background:var(--surface-hover);transform:translateY(-2px);}
 
+  .contact-menu-wrap{position:relative;display:inline-flex;}
+  .contact-menu{
+    position:absolute;top:calc(100% + 8px);left:0;z-index:60;min-width:240px;
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:6px;box-shadow:var(--shadow);
+  }
+  .contact-menu.align-right{left:auto;right:0;}
+  .contact-menu[hidden]{display:none;}
+  .contact-menu a{
+    display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;
+    font-size:13.5px;font-weight:500;color:var(--text);white-space:nowrap;
+  }
+  .contact-menu a:hover{background:var(--surface-hover);color:var(--accent);}
+
   .hero-photo{
-    flex:0 0 220px;width:220px;height:220px;border-radius:28px;overflow:hidden;
+    flex:0 0 240px;width:240px;height:320px;border-radius:28px;overflow:hidden;
     border:1px solid var(--border);box-shadow:var(--shadow);position:relative;
   }
-  .hero-photo img{width:100%;height:100%;object-fit:cover;}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;}
 
   /* sections */
   section{padding:64px 0;border-top:1px solid var(--border);}
@@ -226,7 +241,14 @@
     </nav>
     <div class="nav-cta">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
-      <a class="btn btn-primary" href="mailto:vishnu13c@gmail.com" style="padding:9px 16px;">Contact</a>
+      <div class="contact-menu-wrap">
+        <button class="btn btn-primary contact-trigger" type="button" style="padding:9px 16px;">Contact</button>
+        <div class="contact-menu align-right" hidden>
+          <a href="mailto:vishnu13c@gmail.com">✉️ vishnu13c@gmail.com</a>
+          <a href="tel:+97412345678">📞 +974 7055 3419 (Qatar)</a>
+          <a href="tel:+911234567890">📞 +91 9745 736900 (India)</a>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -240,11 +262,20 @@
       <div class="hero-meta">
         <span>📍 Doha, Qatar</span>
         <span>✉️ vishnu13c@gmail.com</span>
+        <span>📞 <a href="tel:+97412345678">+974 7055 3419</a> (Qatar)</span>
+        <span>📞 <a href="tel:+911234567890">+91 9745 736900</a> (India)</span>
         <span>🗣️ English, Malayalam</span>
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="#projects">View Projects</a>
-        <a class="btn btn-ghost" href="mailto:vishnu13c@gmail.com">Get in Touch</a>
+        <div class="contact-menu-wrap">
+          <button class="btn btn-ghost contact-trigger" type="button">Get in Touch</button>
+          <div class="contact-menu" hidden>
+            <a href="mailto:vishnu13c@gmail.com">✉️ vishnu13c@gmail.com</a>
+            <a href="tel:+97412345678">📞 +974 7055 3419 (Qatar)</a>
+            <a href="tel:+911234567890">📞 +91 9745 736900 (India)</a>
+          </div>
+        </div>
       </div>
     </div>
     <div class="hero-photo">
@@ -405,6 +436,13 @@
         <div class="proj-tags"><span class="proj-tag">Sports</span><span class="proj-tag">Maps</span></div>
         <a class="proj-link" href="https://apps.apple.com/qa/app/qsfa/id1316984329" target="_blank" rel="noopener">View on App Store →</a>
       </div>
+      <div class="proj-card">
+        <div class="proj-icon">🧠</div>
+        <h3>MyPA — My Personal Assistant</h3>
+        <p>Self-initiated app for notes, expense tracking, bill splitting, and investment snapshots — synced across devices with Face ID/Touch ID security.</p>
+        <div class="proj-tags"><span class="proj-tag">Personal Project</span><span class="proj-tag">Finance</span><span class="proj-tag">Productivity</span></div>
+        <a class="proj-link" href="https://apps.apple.com/in/app/mypa-my-personal-assistant/id6790772778" target="_blank" rel="noopener">View on App Store →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -470,6 +508,8 @@
     <div class="brand"><span class="dot"></span>Vishnu Chelikkattil</div>
     <div class="foot-links">
       <a href="mailto:vishnu13c@gmail.com">vishnu13c@gmail.com</a>
+      <a href="tel:+97412345678">+974 7055 3419</a>
+      <a href="tel:+911234567890">+91 9745 736900</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#claude">Claude Skills</a>
@@ -492,6 +532,23 @@
     root.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
     toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+  });
+
+  document.querySelectorAll('.contact-menu-wrap').forEach((wrap) => {
+    const trigger = wrap.querySelector('.contact-trigger');
+    const menu = wrap.querySelector('.contact-menu');
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasHidden = menu.hidden;
+      document.querySelectorAll('.contact-menu').forEach((m) => { m.hidden = true; });
+      menu.hidden = !wasHidden;
+    });
+  });
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.contact-menu').forEach((m) => { m.hidden = true; });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.querySelectorAll('.contact-menu').forEach((m) => { m.hidden = true; });
   });
 </script>
 
